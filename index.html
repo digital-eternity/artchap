@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/photo-palette.css">
   <link rel="stylesheet" href="assets/css/hero-4-duotone.css">
-  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/lightbox.js" defer></script>
   <script src="assets/js/copy.js" defer></script>
   <script type="application/ld+json">
   {
@@ -159,43 +159,56 @@
         <h2 class="section-title">Исполнительская практика</h2>
         <p class="section-sub">Музыкант, который рассказывает про музыку, должен сам регулярно играть на сцене. Я выступаю как соло-артист и в составе разных коллективов, а ученики получают живые, «концертные» знания — и сами выходят на сцену с моим ансамблем и оркестром.</p>
 
-        <!-- Входной блок: один путь — от меня к ученикам -->
-        <div class="grid-2 duo-feature">
-          <figure class="gallery-item gallery-video">
-            <iframe src="https://vk.ru/video_ext.php?oid=-8762382&id=456241298&hash=5b568177ecf631f7" title="Артём Чапковский выступает на концерте — видео VK" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <figcaption class="video-caption">Артём на сцене — эталон, к которому идём</figcaption>
-          </figure>
-          <figure class="gallery-item gallery-video" aria-label="Занятия с учениками — нарезка видео">
-            <video controls preload="none" poster="assets/video/students-poster.jpg" aria-label="Ученики Артёма Чапковского играют на гитаре — нарезка с занятий">
-              <source src="assets/video/students-lessons.mp4" type="video/mp4">
-              Ваш браузер не поддерживает видео.
-            </video>
-            <figcaption class="video-caption">Ученики на занятиях</figcaption>
-          </figure>
+        <div class="video-gallery">
+          <div class="video-row">
+            <button type="button" class="video-item video-item--landscape" data-embed="https://vk.ru/video_ext.php?oid=-8762382&id=456241298&hash=5b568177ecf631f7" aria-label="Смотреть видео: Артём на сцене">
+              <img src="assets/img/orchestra.webp" alt="Артём Чапковский выступает на концерте с электрогитарой" loading="lazy">
+              <span class="video-veil" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video-caption">Артём на сцене</span>
+            </button>
+            <button type="button" class="video-item video-item--portrait" data-video="assets/video/students-lessons.mp4" data-poster="assets/video/students-poster.jpg" aria-label="Смотреть видео: ученики на занятиях">
+              <img src="assets/video/students-poster.jpg" alt="Ученик Артёма Чапковского играет на гитаре на занятии" loading="lazy">
+              <span class="video-veil" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video-caption">Ученики на занятиях</span>
+            </button>
+            <button type="button" class="video-item video-item--portrait" data-embed="https://vk.ru/video_ext.php?oid=-8762382&id=456241221&hash=491503b28770ed06" aria-label="Смотреть видео: выступление на концерте">
+              <img src="assets/img/portrait-formal.webp" alt="Артём Чапковский — концертный снимок с электрогитарой" loading="lazy">
+              <span class="video-veil" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video-caption">Выступление на концерте</span>
+            </button>
+            <button type="button" class="video-item video-item--landscape" data-video="assets/video/artem-stage-1.mp4" data-poster="assets/video/artem-stage-1-poster.jpg" aria-label="Смотреть видео: камерный концерт с ансамблем">
+              <img src="assets/video/artem-stage-1-poster.jpg" alt="Артём Чапковский с ансамблем на камерном концерте" loading="lazy">
+              <span class="video-veil" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video-caption">Камерный концерт с ансамблем</span>
+            </button>
+            <button type="button" class="video-item video-item--landscape" data-video="assets/video/artem-stage-4.mp4" data-poster="assets/video/artem-stage-4-poster.jpg" aria-label="Смотреть видео: музыкальный лагерь для взрослых">
+              <img src="assets/video/artem-stage-4-poster.jpg" alt="Выступление на музыкальном лагере для взрослых «Виртуозы»" loading="lazy">
+              <span class="video-veil" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video-caption">Музыкальный лагерь для взрослых</span>
+            </button>
+            <button type="button" class="video-item video-item--portrait" data-video="assets/video/artem-stage-2.mp4" data-poster="assets/video/artem-stage-2-poster.jpg" aria-label="Смотреть видео: джазовая сцена">
+              <img src="assets/video/artem-stage-2-poster.jpg" alt="Артём Чапковский играет на электрогитаре на джазовом концерте" loading="lazy">
+              <span class="video-veil" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="video-caption">Джазовая сцена</span>
+            </button>
+          </div>
         </div>
 
-        <div class="filter-chips" role="group" aria-label="Фильтр видео">
-          <button type="button" class="chip is-active" data-filter="all">Все</button>
-          <button type="button" class="chip" data-filter="artyom">Я на сцене</button>
-          <button type="button" class="chip" data-filter="students">Мои ученики</button>
-        </div>
-        <div class="gallery-strip" id="video-gallery">
-          <div class="gallery-item gallery-video" data-cat="artyom" aria-label="Выступление на концерте — видео VK">
-            <iframe src="https://vk.ru/video_ext.php?oid=-8762382&id=456241221&hash=491503b28770ed06" title="Выступление Артёма Чапковского на концерте — видео VK" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <!-- Видео встраиваются с VK: внутрь .gallery-video добавьте
-               <iframe src="https://vk.com/video_ext.php?oid=...&id=...&hash=..." allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-               Либо замените весь div.gallery-video на iframe. Не забудьте атрибут data-cat: "artyom" или "students". -->
-          <div class="gallery-item gallery-video" data-cat="artyom" aria-label="Выступление с оркестром — скоро">
-            <svg class="play" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <span class="video-label">Выступление с оркестром — скоро</span>
-          </div>
-          <div class="gallery-item gallery-video" data-cat="students" aria-label="Видео ученика — скоро">
-            <svg class="play" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <span class="video-label">Видео ученика — скоро</span>
+        <div class="lightbox" id="video-lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр видео">
+          <div class="lightbox-backdrop" data-close></div>
+          <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" data-close aria-label="Закрыть видео">&times;</button>
+            <div class="lightbox-media"></div>
           </div>
         </div>
-        <p class="video-note">Выкладываю видео учеников с их согласия. Снимаете выступление своего ребёнка — напишите, пришлю исходники.</p>
+
+        <p class="video-note">Выкладываю видео учеников с их согласия.</p>
       </div>
     </section>
 
