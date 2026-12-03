@@ -853,7 +853,7 @@ section { padding: 56px 0; }
   border: 0;
   cursor: pointer;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: #14101f;
   font: inherit;
   box-shadow: var(--shadow);
