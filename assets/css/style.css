@@ -1057,3 +1057,11 @@ section { padding: 56px 0; }
   .video-item--landscape { aspect-ratio: 16 / 9; }
   .video-item--portrait { aspect-ratio: 4 / 5; }
 }
+/* Сноска про пробное занятие в разделе цен */
+.trial-note {
+  margin: 28px auto 0;
+  max-width: 560px;
+  text-align: center;
+  color: #5c6070;
+  font-size: .95rem;
+}
