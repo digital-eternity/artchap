@@ -812,8 +812,8 @@ section { padding: 56px 0; }
 /* Responsive */
 @media (max-width: 900px) {
   /* единые боковые поля на мобильном — контент и шапка по одной оси */
-  .container { padding-inline: 24px; }
-  .header-inner { padding-inline: 24px; }
+  .container { padding-inline: 28px; }
+  .header-inner { padding-inline: 28px; }
   .main-nav a { padding-left: 0; } /* все пункты меню — по общей левой оси */
   .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
   .hero-photo { order: -1; aspect-ratio: 16/10; }
