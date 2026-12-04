@@ -15,7 +15,7 @@
 
     btn.addEventListener("click", function () {
       var expanded = bq.classList.toggle("is-expanded");
-      btn.textContent = expanded ? "Свернуть" : "Читать полностью";
+      btn.textContent = expanded ? "Свернуть" : "Отзыв полностью";
     });
   });
 
