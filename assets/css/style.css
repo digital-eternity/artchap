@@ -1223,10 +1223,10 @@ section { padding: 56px 0; }
 .review-more:hover { border-color: var(--primary); }
 
 .reviews-more {
-  margin: 24px 0 0;
-  text-align: center;
-  color: #5c6070;
-  font-size: .95rem;
+  margin: 12px 0 0;
+  text-align: left;
+  color: #9a9eb0;
+  font-size: .85rem;
 }
 
 /* ===== Секция «Кому подойдут занятия»: фон ===== */

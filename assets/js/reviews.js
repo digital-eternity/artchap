@@ -30,12 +30,16 @@
     var PAGE = 3;
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".review"));
     var shown = PAGE;
+    var more = grid.parentElement.querySelector(".reviews-more");
 
     function render() {
       cards.forEach(function (card, i) {
         card.classList.toggle("is-hidden", i >= shown);
       });
-      btn.hidden = shown >= cards.length;
+      var allShown = shown >= cards.length;
+      btn.hidden = allShown;
+      // строку «Больше отзывов… в VK» показываем, когда отзывы закончились
+      if (more) more.hidden = !allShown;
     }
 
     btn.addEventListener("click", function () {
