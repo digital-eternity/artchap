@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="assets/css/hero-4-duotone.css">
   <script src="assets/js/lightbox.js" defer></script>
   <script src="assets/js/copy.js" defer></script>
+  <script src="assets/js/reviews.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,12 +39,23 @@
         "areaServed": ["Санкт-Петербург", "Россия"],
         "priceRange": "2000–3000 ₽",
         "sameAs": ["https://t.me/Chapkovsky", "https://vk.ru/artchap", "https://vk.ru/chapkovskyorchestra"],
-        "review": {
-          "@type": "Review",
-          "reviewBody": "Занимаюсь с Артёмом чуть больше года. Очень комфортно в общении и на занятиях. Есть хороший прогресс. Недавно начала пробовать играть с другими музыкантами и чувствую себя гораздо увереннее, чем раньше.",
-          "author": { "@type": "Person", "name": "Ольга" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-        }
+        "review": [
+          {
+            "@type": "Review",
+            "reviewBody": "Занимаюсь с Артёмом чуть больше года. Очень комфортно в общении и на занятиях. Есть хороший прогресс. Недавно начала пробовать играть с другими музыкантами и чувствую себя гораздо увереннее, чем раньше.",
+            "author": { "@type": "Person", "name": "Ольга" }
+          },
+          {
+            "@type": "Review",
+            "reviewBody": "Отличный преподаватель и чудесный человек. С юмором. На занятиях никогда не бывает скучно. Знает, как заинтересовать музыкой.",
+            "author": { "@type": "Person", "name": "Марианна" }
+          },
+          {
+            "@type": "Review",
+            "reviewBody": "Привели ребёнка, чтобы подружить его с музыкой. Ребёнку очень нравится, после занятий выходит воодушевлённый, стал дома заниматься и музицировать.",
+            "author": { "@type": "Person", "name": "Виталий" }
+          }
+        ]
       },
       {
         "@type": "Person",
@@ -312,20 +324,36 @@
       <div class="container">
         <h2 class="section-title">Что говорят ученики</h2>
         <p class="section-sub">Занимаетесь со мной? Буду рад паре слов о занятиях в <a href="https://t.me/Chapkovsky" target="_blank" rel="noopener">Telegram</a>.</p>
-        <div class="grid-3">
+        <div class="reviews-grid">
           <figure class="card review">
-            <blockquote>«Занимаюсь с Артёмом чуть больше года. Очень комфортно в общении и на занятиях. Есть хороший прогресс, что несомненно радует. Недавно начала пробовать играть с другими музыкантами и чувствую себя гораздо увереннее, чем раньше. Спасибо за любовь к музыке, чуткость и веру в ученика.»</blockquote>
-            <figcaption>Ольга<span class="role">занимается больше года</span></figcaption>
+            <blockquote class="review-text">«Занимаюсь с Артёмом чуть больше года. Очень комфортно в общении и на занятиях. Есть хороший прогресс, что несомненно радует. Недавно начала пробовать играть с другими музыкантами и чувствую себя гораздо увереннее, чем раньше. Спасибо за любовь к музыке, чуткость и веру в ученика.»</blockquote>
+            <button type="button" class="review-more" hidden>Читать полностью</button>
+            <figcaption>
+              <img class="review-avatar" src="assets/img/olga.webp" alt="Ольга — ученица Артёма Чапковского" width="96" height="96" loading="lazy">
+              <span class="review-author"><b>Ольга</b><span class="role">занимается больше года</span></span>
+              <span class="review-tag">офлайн</span>
+            </figcaption>
           </figure>
           <figure class="card review">
-            <blockquote>«Отзыв появится в ближайшее время. Здесь будет рассказ ученика о занятиях и прогрессе.»</blockquote>
-            <figcaption>Имя ученика<span class="role">формат занятий</span></figcaption>
+            <blockquote class="review-text">«Отличный преподаватель и чудесный человек. С юмором. На занятиях никогда не бывает скучно. Знает, как заинтересовать музыкой.»</blockquote>
+            <button type="button" class="review-more" hidden>Читать полностью</button>
+            <figcaption>
+              <span class="review-avatar" aria-hidden="true">М</span>
+              <span class="review-author"><b>Марианна</b><span class="role">занимается несколько лет</span></span>
+              <span class="review-tag">ансамбль</span>
+            </figcaption>
           </figure>
           <figure class="card review">
-            <blockquote>«Отзыв появится в ближайшее время. Здесь будет рассказ ученика о занятиях и прогрессе.»</blockquote>
-            <figcaption>Имя ученика<span class="role">формат занятий</span></figcaption>
+            <blockquote class="review-text">«Привели ребёнка, чтобы "подружить" его с музыкой. Ребёнку очень нравится, после занятий выходит воодушевлённый, стал дома заниматься и музицировать.»</blockquote>
+            <button type="button" class="review-more" hidden>Читать полностью</button>
+            <figcaption>
+              <span class="review-avatar" aria-hidden="true">В</span>
+              <span class="review-author"><b>Виталий</b><span class="role">родитель ученика · несколько месяцев</span></span>
+              <span class="review-tag">офлайн</span>
+            </figcaption>
           </figure>
         </div>
+        <p class="reviews-more">Больше отзывов и живые видео — в <a href="https://vk.ru/artchap" target="_blank" rel="noopener">моём VK</a></p>
       </div>
     </section>
 
