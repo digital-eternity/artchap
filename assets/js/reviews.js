@@ -19,31 +19,30 @@
     });
   });
 
-  // стрелки прокрутки ленты отзывов
-  document.querySelectorAll(".reviews-slider").forEach(function (slider) {
-    var track = slider.querySelector(".reviews-grid");
-    var prev = slider.querySelector(".reviews-arrow--prev");
-    var next = slider.querySelector(".reviews-arrow--next");
-    if (!track || !prev || !next) return;
+  // показ отзывов порциями по 3 с кнопкой «Смотреть ещё»
+  document.querySelectorAll(".reviews-grid").forEach(function (grid) {
+    var wrap = grid.nextElementSibling;
+    var btn = wrap && wrap.classList.contains("reviews-toggle-wrap")
+      ? wrap.querySelector(".reviews-toggle")
+      : null;
+    if (!btn) return;
 
-    function step() {
-      var card = track.querySelector(".review");
-      return card ? card.offsetWidth + 20 : track.clientWidth;
+    var PAGE = 3;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".review"));
+    var shown = PAGE;
+
+    function render() {
+      cards.forEach(function (card, i) {
+        card.classList.toggle("is-hidden", i >= shown);
+      });
+      btn.hidden = shown >= cards.length;
     }
 
-    function update() {
-      prev.disabled = track.scrollLeft <= 0;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-    }
+    btn.addEventListener("click", function () {
+      shown += PAGE;
+      render();
+    });
 
-    prev.addEventListener("click", function () {
-      track.scrollBy({ left: -step(), behavior: "smooth" });
-    });
-    next.addEventListener("click", function () {
-      track.scrollBy({ left: step(), behavior: "smooth" });
-    });
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+    render();
   });
 })();
