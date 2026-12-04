@@ -11,7 +11,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   font-family: 'Golos Text', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -820,6 +820,18 @@ section { padding: 56px 0; }
   /* на мобильном фото всегда ПОД текстом — секции не слипаются */
   .split > img { order: 2; }
 
+  /* «Оркестр» и «Ансамбль»: на мобильном фото сразу после заголовка */
+  #orkestr .split > div,
+  #ansambl .split > div { display: contents; }
+  #orkestr .split .section-title,
+  #ansambl .split .section-title { order: -2; }
+  #orkestr .split > img,
+  #ansambl .split > img { order: -1; margin-top: -24px; }
+  #orkestr .split br,
+  #ansambl .split br { display: none; }
+  #orkestr .split > div > p,
+  #ansambl .split > div > p { margin-top: 0; }
+
   /* «О себе»: на мобильном показываем фото после заголовка,
      большое фото справа скрыто */
   #o-sebe { padding-top: 8px; }
@@ -839,7 +851,7 @@ section { padding: 56px 0; }
   .abonement-badge { font-size: .7rem; padding: 3px 10px; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
   .logo { font-size: 1.45rem; }
-  .logo-img { height: 46px; }
+  .logo-img { display: none; }
   .btn + .btn { margin-left: 0; margin-top: 10px; }
   .btn { display: block; width: 100%; }
   .contact-buttons .btn { width: auto; flex: 1 1 200px; }
