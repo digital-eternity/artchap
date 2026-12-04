@@ -1072,16 +1072,70 @@ section { padding: 56px 0; }
   #ansambl .split > img { margin-top: 12px; }
 }
 
-/* ===== Отзывы: masonry-стена с аватарами, звёздами и тегами ===== */
+/* ===== Отзывы: горизонтальная прокручиваемая лента со стрелками ===== */
+.reviews-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .reviews-grid {
-  columns: 3;
-  column-gap: 20px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.reviews-grid::-webkit-scrollbar { display: none; }
+
+.reviews-arrow {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(43, 45, 66, .15);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .2s, opacity .2s;
+}
+
+.reviews-arrow svg { width: 20px; height: 20px; }
+
+.reviews-arrow:hover { border-color: var(--primary); }
+
+.reviews-arrow[disabled] {
+  opacity: .3;
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .reviews-arrow { display: none; }
 }
 
 .reviews-grid .review {
-  break-inside: avoid;
-  margin-bottom: 20px;
+  flex: 0 0 calc((100% - 20px) / 2);
+  margin-bottom: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
 }
+
+@media (max-width: 640px) {
+  .reviews-grid .review { flex-basis: 100%; }
+}
+
+.reviews-grid .review figcaption { margin-top: auto; padding-top: 16px; }
 
 .review-stars {
   color: var(--primary);
@@ -1135,13 +1189,6 @@ section { padding: 56px 0; }
 .review--placeholder .review-stars { color: rgba(43, 45, 66, .25); }
 .review--placeholder .review-avatar { background: rgba(43, 45, 66, .25); }
 .review--placeholder .review-tag { background: rgba(43, 45, 66, .08); color: #7a7e92; }
-
-@media (max-width: 900px) {
-  .reviews-grid { columns: 1; }
-}
-@media (min-width: 641px) and (max-width: 900px) {
-  .reviews-grid { columns: 2; }
-}
 
 /* Отзывы: обрезка длинного текста + строка «больше отзывов» */
 .review-text.is-clamped {
